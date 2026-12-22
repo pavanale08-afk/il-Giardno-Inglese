@@ -2,7 +2,6 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const clamp = v => Math.min(1, Math.max(0, v));
-const top_ = document.querySelector('.top');
 let draw = () => {}, measure = () => {};
 
 // Il cancello: l'arco si apre scorrendo (solo nella home)
@@ -47,8 +46,6 @@ if (gate) {
     show(intro, 1 - clamp(p / .14));
     petals.style.opacity = 1 - clamp(p / .3);
     show(inside, clamp((p - .66) / .12));
-    top_.classList.toggle('is-start', p < .14);
-    top_.classList.toggle('is-solid', g.bottom < H - 1);
   }
   new ResizeObserver(measure).observe(stage);
   document.fonts?.ready.then(measure);
@@ -56,7 +53,6 @@ if (gate) {
   photo.classList.add('is-ready');
 }
 // Pagine con testata trasparente: diventa piena appena si scorre
-if (document.querySelector('[data-hero]')) draw = () => top_.classList.toggle('is-solid', scrollY > 30);
 
 // Mappa e fiori crescono con lo scorrimento e restano fermi quando ci si ferma
 const growing = [...document.querySelectorAll('[data-grow]')];
