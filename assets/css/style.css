@@ -335,6 +335,17 @@ a[href^="tel:"] { white-space: nowrap; }
 .top__cta { padding: 16px 26px; border-radius: 99px; background: var(--rose); color: var(--white); font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background .3s; }
 .top__cta:hover { background: var(--leaf); }
 
+/* Lingua: lo stivale diventa l'Inghilterra, e viceversa */
+.lingua { display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 16px 0 10px; border: 1.5px solid rgba(70, 82, 42, .28); border-radius: 99px; font-size: .9375rem; font-weight: 600; line-height: 1; transition: border-color .3s, background .3s; }
+.lingua:hover, .lingua.is-cambia { border-color: var(--rose); background: var(--blush); }
+.lingua__geo { flex: none; width: 38px; height: 38px; fill: var(--rose); stroke: var(--rose); stroke-width: 2.5; stroke-linejoin: round; }
+.lingua__isole { transform-origin: 50% 80%; transition: scale .4s; }
+html[lang="it"] .is-cambia .lingua__isole, html[lang="en"] .lingua:not(.is-cambia) .lingua__isole { scale: 0; }
+.lingua__nome { min-width: 4.1em; }
+.lingua__sigla { display: none; }
+.lingua__cambia { flex: none; width: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: rotate .6s var(--ease); }
+.is-cambia .lingua__cambia { rotate: 180deg; }
+
 /* Icone a fiori: tre steli per aprire, due steli incrociati per chiudere */
 .top__menu, .menu__close { display: grid; place-items: center; width: 52px; height: 48px; padding: 0; border: 0; background: none; color: var(--leaf); cursor: pointer; }
 .top__menu { display: none; }
@@ -381,7 +392,20 @@ a[href^="tel:"] { white-space: nowrap; }
   .top { top: 12px; width: calc(100% - 28px); padding: 6px 8px 6px 20px; gap: 10px; }
   .top__logo img { width: 68px; }
   .top__cta { padding: 13px 18px; font-size: .9375rem; }
+  .top__end { gap: 6px; }
+  .lingua { gap: 5px; height: 48px; padding: 0 10px 0 6px; }
+  .lingua__geo { width: 32px; height: 32px; }
+  .lingua__nome, .lingua__cambia { display: none; }
+  .lingua__sigla { display: inline; }
   .foot__prato { height: 160px; }
   .foot__main { grid-template-columns: 1fr; }
 }
+@media (max-width: 480px) { .top__cta { padding-inline: 14px; } }
+@media (max-width: 389px) {
+  .top { width: calc(100% - 20px); padding-left: 14px; gap: 6px; }
+  .top__logo img { width: 58px; }
+  .top__menu { width: 44px; }
+}
+/* Sui telefoni più stretti "Preventivo" resta nel menu e nella prima schermata */
+@media (max-width: 349px) { .top__cta { display: none; } }
 @media (prefers-reduced-motion: reduce) { .menu__prato { animation: none; } }

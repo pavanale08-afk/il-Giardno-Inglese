@@ -1,4 +1,5 @@
 // Movimenti del sito, senza librerie esterne
+const en = document.documentElement.lang === 'en';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const clamp = v => Math.min(1, Math.max(0, v));
@@ -105,11 +106,11 @@ if (open) {
   const d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), work = d >= 2 && d <= 6;
   const isOpen = work && ((m >= 540 && m < 750) || (m >= 900 && m < 1140));
   open.classList.toggle('is-open', isOpen);
-  open.textContent = isOpen ? 'Aperto ora'
-    : work && m < 540 ? 'Apriamo alle 9:00'
-    : work && m >= 750 && m < 900 ? 'Riapriamo alle 15:00'
-    : (d >= 2 && d <= 5) || d === 1 ? 'Chiuso, riapriamo domani alle 9:00'
-    : 'Chiuso, riapriamo martedì alle 9:00';
+  open.textContent = isOpen ? (en ? 'Open now' : 'Aperto ora')
+    : work && m < 540 ? (en ? 'We open at 9 am' : 'Apriamo alle 9:00')
+    : work && m >= 750 && m < 900 ? (en ? 'We reopen at 3 pm' : 'Riapriamo alle 15:00')
+    : (d >= 2 && d <= 5) || d === 1 ? (en ? 'Closed, we reopen tomorrow at 9 am' : 'Chiuso, riapriamo domani alle 9:00')
+    : (en ? 'Closed, we reopen on Tuesday at 9 am' : 'Chiuso, riapriamo martedì alle 9:00');
 }
 
 // Richiesta di preventivo: invio diretto. Se qualcosa non va, il testo scritto resta nel modulo
@@ -120,7 +121,7 @@ if (ask) {
   ask.addEventListener('submit', async e => {
     e.preventDefault();
     if (btn.disabled) return;
-    status.textContent = 'Questa è una versione di prova: il modulo non invia ancora. Scriveteci su WhatsApp o chiamate il 378 304 9069.';
+    status.textContent = en ? 'This is a test version: the form does not send yet. Message us on WhatsApp or call +39 378 304 9069.' : 'Questa è una versione di prova: il modulo non invia ancora. Scriveteci su WhatsApp o chiamate il 378 304 9069.';
   });
   // Tornando indietro dalla pagina di conferma il pulsante deve essere di nuovo attivo
   addEventListener('pageshow', () => { btn.disabled = false; btn.textContent = label; });
